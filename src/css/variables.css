@@ -1,0 +1,135 @@
+/**
+ * variables.css - Design tokens for S-Flash.
+ *
+ * All colors, spacing, border-radius, and transitions are defined here so
+ * theming (dark/light) only needs to override these tokens.
+ */
+
+:root {
+  /* ----------------------------------------------------------------
+     Layout
+     ---------------------------------------------------------------- */
+  --app-bg: #0f1115;
+  --panel-bg: rgba(17, 20, 26, 0.6);
+  --panel-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(20, 23, 30, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+
+  /* Sidebar */
+  --sidebar-width: 260px;
+  --sidebar-bg: rgba(15, 17, 23, 0.7);
+
+  /* Card */
+  --card-bg: rgba(22, 25, 33, 0.7);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --card-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.45);
+
+  /* ----------------------------------------------------------------
+     Typography
+     ---------------------------------------------------------------- */
+  --font-ui: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+             'Segoe UI Variable', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-persian: 'Segoe UI', 'Tahoma', 'Arial', 'IranNastaliq', sans-serif;
+  --font-mono: 'Consolas', 'Courier New', monospace;
+
+  --text-primary: #e8eaed;
+  --text-secondary: #a9adb2;
+  --text-muted: #7a818a;
+  --text-inverse: #0b0d10;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+
+  /* ----------------------------------------------------------------
+     Spacing
+     ---------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  /* ----------------------------------------------------------------
+     Border radius
+     ---------------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ----------------------------------------------------------------
+     Transitions
+     ---------------------------------------------------------------- */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ----------------------------------------------------------------
+     Semantic colors
+     ---------------------------------------------------------------- */
+  --accent: #7c8af0;
+  --accent-hover: #939df5;
+  --accent-soft: rgba(124, 138, 240, 0.15);
+
+  --success: #34c784;
+  --success-soft: rgba(52, 199, 132, 0.15);
+
+  --warning: #f2b236;
+  --warning-soft: rgba(242, 178, 54, 0.15);
+
+  --danger: #e85a5a;
+  --danger-soft: rgba(232, 90, 90, 0.15);
+
+  --info: #4fc3f7;
+  --info-soft: rgba(79, 195, 247, 0.15);
+
+  /* SM-2 rating colors */
+  --rating-again: #e85a5a;
+  --rating-hard: #f2b236;
+  --rating-good: #34c784;
+  --rating-easy: #7c8af0;
+
+  /* Progress bar */
+  --progress-track: rgba(255, 255, 255, 0.08);
+  --progress-fill: var(--accent);
+}
+
+/* ----------------------------------------------------------------
+   Light theme overrides
+   ---------------------------------------------------------------- */
+html[data-theme='light'] {
+  --app-bg: #f5f6f9;
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.12);
+
+  --sidebar-bg: rgba(245, 246, 249, 0.8);
+
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.1);
+
+  --text-primary: #1a1d21;
+  --text-secondary: #4b5563;
+  --text-muted: #737984;
+  --text-inverse: #ffffff;
+
+  --accent: #5b67f0;
+  --accent-hover: #4a55e0;
+  --accent-soft: rgba(91, 103, 240, 0.12);
+
+  --progress-track: rgba(0, 0, 0, 0.08);
+  --progress-fill: var(--accent);
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S-Flash</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ========================= SIDEBAR ========================= -->
+    <nav id="sidebar">
+      <div class="sidebar-inner">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-text">S-Flash<span>Vocabulary</span></div>
+        </div>
+
+        <ul class="nav">
+          <li class="nav-item">
+            <button class="nav-link active" data-view="words" aria-label="Words">
+              <span class="nav-icon">&#128221;</span>
+              Words
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-view="review" aria-label="Review">
+              <span class="nav-icon">&#128214;</span>
+              Review
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-footer">
+          <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
+            <span class="theme-label">
+              <span class="theme-icon">&#x1F319;</span>
+              <span>Dark mode</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ========================= MAIN ========================= -->
+    <div id="main">
+      <header id="header">
+        <div class="header-left">
+          <div class="header-title" id="view-title">Words</div>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-ghost" id="btn-add-word" title="Add word (N)" aria-label="Add new word">+ Add Word</button>
+        </div>
+      </header>
+
+      <div id="view-container">
+
+        <!-- ---------------- WORDS VIEW ---------------- -->
+        <section id="view-words" class="view active">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Your Vocabulary</div>
+              <div class="section-subtitle">Manage your English &amp; Persian word list</div>
+            </div>
+            <div class="section-actions">
+              <button class="btn btn-primary" id="btn-add-word-2" title="Add word">+ Add Word</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:var(--space-4);margin-bottom:var(--space-6);flex-wrap:wrap;align-items:flex-end;">
+            <div class="input-group" style="flex:1;min-width:240px;margin-bottom:0;">
+              <label>Search</label>
+              <input type="text" id="search-input" placeholder="Search English, Persian, tags&hellip;" dir="auto" />
+            </div>
+            <select id="filter-tag" style="width:180px;padding:var(--space-3) var(--space-4);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);color:var(--text-primary);font:inherit;font-size:var(--text-base);">
+              <option value="">All tags</option>
+            </select>
+            <select id="filter-mastery" style="width:170px;padding:var(--space-3) var(--space-4);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);color:var(--text-primary);font:inherit;font-size:var(--text-base);">
+              <option value="">All mastery</option>
+              <option value="mastered">Mastered</option>
+              <option value="learning">Learning</option>
+            </select>
+            <select id="filter-due" style="width:150px;padding:var(--space-3) var(--space-4);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);color:var(--text-primary);font:inherit;font-size:var(--text-base);">
+              <option value="">All due dates</option>
+              <option value="due">Due today</option>
+              <option value="notdue">Not due</option>
+            </select>
+          </div>
+
+          <div style="display:flex;gap:var(--space-4);margin-bottom:var(--space-4);">
+            <div style="flex:1;padding:var(--space-4) var(--space-6);background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);">
+              <div style="font-size:var(--text-xs);font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--space-1);">Total words</div>
+              <div style="font-size:var(--text-2xl);font-weight:700;color:var(--text-primary);" id="total-count">0</div>
+            </div>
+            <div style="flex:1;padding:var(--space-4) var(--space-6);background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);">
+              <div style="font-size:var(--text-xs);font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--space-1);">Due today</div>
+              <div style="font-size:var(--text-2xl);font-weight:700;color:var(--warning);" id="due-count">0</div>
+            </div>
+            <div style="flex:1;padding:var(--space-4) var(--space-6);background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);">
+              <div style="font-size:var(--text-xs);font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:var(--space-1);">Mastered</div>
+              <div style="font-size:var(--text-2xl);font-weight:700;color:var(--success);" id="mastered-count">0</div>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">&#128221;</div>
+            <div class="empty-title">No words yet</div>
+            <div class="empty-desc">Add your first English word with its Persian meaning to get started.</div>
+          </div>
+
+          <div id="word-list" class="word-list"></div>
+        </section>
+
+        <!-- ---------------- REVIEW VIEW ---------------- -->
+        <section id="view-review" class="view">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Spaced Repetition Review</div>
+              <div class="section-subtitle">Review words due today using SM-2 scheduling</div>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="progress-card">
+            <div class="progress-header">
+              <div class="progress-label">Daily progress</div>
+              <div class="progress-stats">Due: <span id="progress-stat-due">0</span> &bull; Reviewed: <span id="progress-stat-reviewed">0</span> &bull; Mastered: <span id="progress-stat-mastered">0</span></div>
+            </div>
+            <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            <div class="progress-detail">
+              <span id="progress-detail-left">0 remaining</span>
+              <span>Keep going!</span>
+            </div>
+          </div>
+
+          <!-- Flashcard -->
+          <div class="review-container">
+            <div class="review-header">
+              <div class="review-counter" id="review-counter">0 of 0 due</div>
+            </div>
+
+            <div class="review-card-wrapper" id="review-card-wrapper">
+              <div class="review-card" id="review-card">
+                <div class="review-card-face review-card-front" id="review-card-front">
+                  <div class="review-word" id="review-word" dir="ltr">Word</div>
+                  <div class="review-pronunciation" id="review-pronunciation"></div>
+                  <div class="review-pos" id="review-pos"></div>
+                </div>
+                <div class="review-card-face review-card-back" id="review-card-back">
+                  <div class="review-meaning" id="review-meaning" dir="auto">&#1583;&#1608;&#1585;&#1607;</div>
+                  <div class="review-example" id="review-example"></div>
+                </div>
+                <div class="review-hint" id="review-hint">Space to flip  \u2022  1-4 to rate</div>
+              </div>
+            </div>
+
+            <div class="rating-row" id="rating-row">
+              <button class="btn-rating again" id="btn-again" title="Again (1)" aria-label="Again - forgot">
+                1<span class="kbd">Again</span>
+              </button>
+              <button class="btn-rating hard" id="btn-hard" title="Hard (2)" aria-label="Hard - struggled">
+                2<span class="kbd">Hard</span>
+              </button>
+              <button class="btn-rating good" id="btn-good" title="Good (3)" aria-label="Good - recalled">
+                3<span class="kbd">Good</span>
+              </button>
+              <button class="btn-rating easy" id="btn-easy" title="Easy (4)" aria-label="Easy - recalled effortlessly">
+                4<span class="kbd">Easy</span>
+              </button>
+            </div>
+
+            <div class="review-complete hidden" id="review-complete">
+              <div class="emoji">&#127881;</div>
+              <h2>All caught up!</h2>
+              <p>You have reviewed all words due today. Come back tomorrow for your next session.</p>
+              <button class="btn btn-primary" onclick="switchView('words')">Back to Words</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ========================= ADD / EDIT MODAL ========================= -->
+    <div class="modal-overlay" id="add-edit-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title" id="modal-title">Add Word</div>
+          <button class="modal-close" id="modal-cancel" title="Close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="modal-form">
+            <div class="input-group">
+              <label>English word / phrase</label>
+              <input type="text" id="input-english" placeholder="e.g. Serendipity" dir="auto" required />
+            </div>
+            <div class="input-group">
+              <label>Persian meaning</label>
+              <input type="text" id="input-persian" placeholder="e.g. خوش[\u0628\u0642\u062a]" dir="auto" required />
+            </div>
+            <div class="form-grid">
+              <div class="input-group">
+                <label>Pronunciation / IPA</label>
+                <input type="text" id="input-pronunciation" placeholder="/\u02c8s\u025er\u0259n\u0259d\u0259p\u026at\u026a/" />
+              </div>
+              <div class="input-group">
+                <label>Part of speech</label>
+                <select id="input-pos">
+                  <option value="">Select&hellip;</option>
+                  <option value="noun">Noun</option>
+                  <option value="verb">Verb</option>
+                  <option value="adjective">Adjective</option>
+                  <option value="adverb">Adverb</option>
+                  <option value="phrase">Phrase</option>
+                  <option value="idiom">Idiom</option>
+                </select>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>Example sentence</label>
+              <textarea id="input-example" placeholder="She found a $20 bill on the sidewalk\u2014what serendipity!" dir="auto"></textarea>
+            </div>
+            <div class="input-group">
+              <label>Tags / categories</label>
+              <div style="display:flex;flex-direction:column;gap:var(--space-2);">
+                <div id="tags-container"></div>
+                <input type="text" id="input-tags" placeholder="Type a tag and press Enter or comma" dir="auto" />
+                <span style="font-size:var(--text-xs);color:var(--text-muted);">Press Enter or comma after each tag</span>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="modal-cancel-btn" type="button">Cancel</button>
+          <button class="btn btn-danger" id="modal-delete" type="button" style="display:none;margin-right:var(--space-3);">Delete</button>
+          <button class="btn btn-primary" type="submit">Save word</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    import { reviewApp } from './js/review.js';
+    import './js/app.js';
+
+    // Wire up add-word buttons from header / section
+    document.getElementById('btn-add-word').addEventListener('click', () => { window.app.addWord(); });
+    document.getElementById('btn-add-word-2').addEventListener('click', () => { window.app.addWord(); });
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+      document.getElementById('add-edit-modal').classList.remove('open');
+    });
+
+    // Initialize review module once DOM is ready
+    reviewApp.setup();
+  </script>
+</body>
+</html>

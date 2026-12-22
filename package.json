@@ -1,0 +1,33 @@
+{
+  "name": "s-flash",
+  "productName": "S-Flash",
+  "version": "1.0.0",
+  "description": "Offline-first English vocabulary flashcard app with SM-2 spaced repetition",
+  "author": "S-Flash",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.sflash.app",
+    "productName": "S-Flash",
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1"
+  }
+}

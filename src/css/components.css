@@ -1,0 +1,711 @@
+/**
+ * components.css - Reusable UI components: buttons, inputs, badges, cards,
+ * modals, list items, progress bar, and the flashcard review UI.
+ */
+
+/* ----------------------------------------------------------------
+   Buttons
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-inverse);
+  box-shadow: 0 4px 12px rgba(124, 138, 240, 0.3);
+}
+
+html[data-theme='light'] .btn-primary {
+  box-shadow: 0 4px 12px rgba(124, 138, 240, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(124, 138, 240, 0.4);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border-color: var(--panel-border);
+}
+
+html[data-theme='light'] .btn-ghost {
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--text-secondary);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .btn-ghost:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: rgba(232, 90, 90, 0.1);
+  color: var(--danger);
+  border-color: rgba(232, 90, 90, 0.2);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(232, 90, 90, 0.2);
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* ----------------------------------------------------------------
+   Inputs & selects
+   ---------------------------------------------------------------- */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.input-group label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: inherit;
+  font-size: var(--text-base);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.input-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* RTL-aware placeholder alignment is handled by dir="auto" on inputs */
+
+/* ----------------------------------------------------------------
+   Badges / tags
+   ---------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-tag {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme='light'] .badge-tag {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-secondary);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.badge-mastery {
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-2.5);
+}
+
+.badge-mastery.learning { background: var(--warning-soft); color: var(--warning); border-color: rgba(242, 178, 54, 0.25); }
+.badge-mastery.reviewing { background: var(--info-soft); color: var(--info); border-color: rgba(79, 195, 247, 0.25); }
+.badge-mastery.mastered { background: var(--success-soft); color: var(--success); border-color: rgba(52, 199, 132, 0.25); }
+
+.badge-rating {
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-lg);
+}
+
+/* ----------------------------------------------------------------
+   Card / list item (vocabulary row)
+   ---------------------------------------------------------------- */
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.word-card {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+}
+
+.word-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='light'] .word-card:hover {
+  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.12);
+}
+
+.word-main {
+  min-width: 0;
+}
+
+.word-english {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+}
+
+.word-pronunciation {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+.word-persian {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-top: var(--space-1);
+  /* Use font-family that supports Persian */
+  font-family: var(--font-persian);
+}
+
+.word-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  text-align: right;
+}
+
+.word-pos {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='light'] .word-pos {
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--text-secondary);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.word-due {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.word-due.overdue { color: var(--danger); }
+.word-due.today { color: var(--warning); }
+
+.word-actions {
+  display: flex;
+  gap: var(--space-2);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.word-card:hover .word-actions {
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------
+   Modal (add / edit word)
+   ---------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(11, 13, 18, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+html[data-theme='light'] .modal-overlay {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+  transform: scale(0.95);
+  transition: transform var(--transition-base);
+  backdrop-filter: blur(24px) saturate(1.3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+}
+
+.modal-overlay.open .modal {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='light'] .modal-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.modal-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ----------------------------------------------------------------
+   Progress bar
+   ---------------------------------------------------------------- */
+.progress-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--card-shadow);
+  margin-bottom: var(--space-6);
+}
+
+.progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.progress-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.progress-stats {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.progress-bar {
+  height: 8px;
+  width: 100%;
+  background: var(--progress-track);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: var(--radius-full);
+  width: 0%;
+  transition: width 500ms ease;
+}
+
+.progress-detail {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ----------------------------------------------------------------
+   Flashcard review UI
+   ---------------------------------------------------------------- */
+.review-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.review-counter {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.review-card-wrapper {
+  position: relative;
+  height: 340px;
+  perspective: 1200px;
+  margin-bottom: var(--space-8);
+}
+
+.review-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.review-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.review-card:active {
+  transform: scale(0.98);
+}
+
+.review-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  -webkit-backface-visibility: hidden;
+}
+
+/* Front face shows English */
+.review-card-front {
+  /* normal transform */
+}
+
+/* Back face shows Persian - rotated 180deg so it's visible after flip */
+.review-card-back {
+  transform: rotateY(180deg);
+}
+
+.review-hint {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 0;
+  right: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.review-word {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+html[dir="rtl"] .review-word,
+.review-word[dir="rtl"] {
+  font-family: var(--font-persian);
+}
+
+.review-pronunciation {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: var(--space-2);
+}
+
+.review-pos {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: var(--accent-soft);
+  border-radius: var(--radius-full);
+}
+
+.review-meaning {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-family: var(--font-persian);
+}
+
+.review-example {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  margin-top: var(--space-4);
+  font-style: italic;
+  max-width: 80%;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+   Rating buttons (1-4) under the review card
+   ---------------------------------------------------------------- */
+.rating-row {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+
+.btn-rating {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-rating:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-rating:active {
+  transform: scale(0.92);
+}
+
+.btn-rating.again { border-color: var(--rating-again); color: var(--rating-again); }
+.btn-rating.hard { border-color: var(--rating-hard); color: var(--rating-hard); }
+.btn-rating.good { border-color: var(--rating-good); color: var(--rating-good); }
+.btn-rating.easy { border-color: var(--rating-easy); color: var(--rating-easy); }
+
+.btn-rating.again:hover { background: var(--rating-again); color: #fff; }
+.btn-rating.hard:hover { background: var(--rating-hard); color: #000; }
+.btn-rating.good:hover { background: var(--rating-good); color: #fff; }
+.btn-rating.easy:hover { background: var(--rating-easy); color: #fff; }
+
+.btn-rating .kbd {
+  font-size: var(--text-xs);
+  opacity: 0.6;
+  margin-top: var(--space-1);
+  display: block;
+}
+
+/* ----------------------------------------------------------------
+   Review empty / complete state
+   ---------------------------------------------------------------- */
+.review-complete {
+  text-align: center;
+  padding: var(--space-10);
+}
+
+.review-complete .emoji {
+  font-size: 4rem;
+  margin-bottom: var(--space-4);
+}
+
+.review-complete h2 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.review-complete p {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  max-width: 400px;
+  margin: 0 auto var(--space-6);
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------------
+   Toast notifications
+   ---------------------------------------------------------------- */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-width: 240px;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+html[data-theme='light'] .toast {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success { border-left: 3px solid var(--success); }
+.toast-error { border-left: 3px solid var(--danger); }
+.toast-info { border-left: 3px solid var(--info); }
+
+/* ----------------------------------------------------------------
+   Form row helpers (two-column layout in modal)
+   ---------------------------------------------------------------- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
