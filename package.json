@@ -14,6 +14,9 @@
   "build": {
     "appId": "com.sflash.app",
     "productName": "S-Flash",
+    "publish": {
+      "provider": "github"
+    },
     "win": {
       "target": [
         "nsis"
