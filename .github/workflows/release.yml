@@ -1,0 +1,51 @@
+name: Release S-Flash
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Package Windows application
+        run: npm run dist
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+
+      - name: Upload release artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: S-Flash ${{ github.ref_name }}
+          body: |
+            ## S-Flash ${{ github.ref_name }}
+
+            Offline-first English vocabulary flashcard desktop app with SM-2 spaced repetition.
+
+            ### Assets
+            - `S-Flash Setup ${{ github.ref_name }}.exe` — Windows installer (NSIS)
+            - `win-unpacked.zip` — Portable Windows build
+
+            ### Installation
+            Download and run the `.exe` installer. All data is stored locally in `%APPDATA%\S-Flash\sflash-data.json`.
+          files: |
+            dist/*.exe
+            dist/win-unpacked/*
+          draft: false
+          prerelease: false
